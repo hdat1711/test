@@ -15,7 +15,7 @@
     }
 
     body {
-      background: radial-gradient(circle at bottom, #0f172a 0%, #050510 100%);
+      background: radial-gradient(circle at bottom, #0f172a 0%, #04040d 100%);
       color: #fff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       height: 100dvh;
@@ -42,31 +42,31 @@
       text-align: center;
       pointer-events: none;
       padding: 0 20px;
-      transition: all 1s ease;
+      transition: all 1.1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .intro-banner.minimized {
-      top: 24px;
-      transform: scale(0.65);
-      opacity: 0.85;
+      top: 18px;
+      transform: scale(0.6);
+      opacity: 0.9;
     }
 
     .intro-banner h1 {
       font-family: 'Dancing Script', cursive;
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      background: linear-gradient(90deg, #fde047, #f97316, #ec4899, #fde047);
-      background-size: 200% auto;
+      font-size: clamp(3.1rem, 8.5vw, 5.8rem);
+      background: linear-gradient(90deg, #fde047, #fb923c, #f43f5e, #c084fc, #fde047);
+      background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shine 3s linear infinite, floatText 2.5s ease-in-out infinite;
-      filter: drop-shadow(0 0 20px rgba(253, 224, 71, 0.4));
+      filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.5));
     }
 
     .intro-banner p {
       margin-top: 8px;
       font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.75);
-      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.8px;
     }
 
     /* Khung Chat */
@@ -74,23 +74,23 @@
       position: relative;
       z-index: 3;
       width: 92%;
-      max-width: 440px;
-      height: 70dvh;
-      max-height: 600px;
-      margin-top: 70px;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 460px;
+      height: 75dvh;
+      max-height: 660px;
+      margin-top: 68px;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       opacity: 0;
-      transform: translateY(40px) scale(0.95);
+      transform: translateY(45px) scale(0.95);
       pointer-events: none;
-      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .chat-wrapper.active {
@@ -100,12 +100,13 @@
     }
 
     .chat-header {
-      padding: 16px 20px;
+      padding: 14px 20px;
       background: rgba(255, 255, 255, 0.05);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .avatar {
@@ -145,7 +146,7 @@
 
     .chat-body {
       flex: 1;
-      padding: 20px;
+      padding: 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -157,18 +158,18 @@
       width: 5px;
     }
     .chat-body::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       border-radius: 10px;
     }
 
     .message {
-      max-width: 82%;
+      max-width: 84%;
       padding: 12px 16px;
       border-radius: 18px;
       border-bottom-left-radius: 4px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.94rem;
       line-height: 1.5;
       color: #f8fafc;
       animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -177,7 +178,51 @@
 
     .message.highlight {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(236, 72, 153, 0.35));
-      border-color: rgba(253, 224, 71, 0.35);
+      border-color: rgba(253, 224, 71, 0.4);
+    }
+
+    /* Khung ảnh + lời nhắn xuất hiện dần ở đoạn kết */
+    .finale-card {
+      margin-top: 6px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      filter: blur(8px);
+      transition: opacity 2.2s ease, transform 2.2s cubic-bezier(0.16, 1, 0.3, 1), filter 2.2s ease;
+    }
+
+    .finale-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .finale-card img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .finale-caption-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #fde047;
+      margin-bottom: 4px;
+    }
+
+    .finale-caption-text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #f1f5f9;
+      white-space: pre-line;
     }
 
     /* Hiệu ứng đang gõ ... */
@@ -210,12 +255,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
     }
 
     .btn-action {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       padding: 8px 14px;
       border-radius: 12px;
@@ -226,11 +272,11 @@
     }
 
     .btn-action:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     @keyframes shine {
-      to { background-position: 200% center; }
+      to { background-position: 250% center; }
     }
 
     @keyframes floatText {
@@ -262,7 +308,7 @@
   <!-- Khung tin nhắn -->
   <div class="chat-wrapper" id="chatWrapper">
     <div class="chat-header">
-      <div class="avatar" id="avatarText">✨</div>
+      <div class="avatar" id="avatarText">❤️</div>
       <div class="sender-info">
         <h2 id="senderName">Gửi cậu</h2>
         <span>Đang trực tuyến</span>
@@ -279,48 +325,54 @@
 
   <script>
     // =========================================================================
-    // KHU VỰC BẠN TỰ CHỈNH SỬA NỘI DUNG LỜI CHÚC & CẤU HÌNH
+    // KHU VỰC BẠN TỰ CHỈNH SỬA LỜI CHÚC, THỜI GIAN PHÁO HOA VÀ ẢNH ĐOẠN KẾT
     // =========================================================================
     const CONFIG = {
       mainTitle: "Happy New Year 2027",
       subTitle: "Chạm vào màn hình để bắn thêm pháo hoa ✨",
       senderName: "Tên Của Bạn",      // Tên hiển thị trên đầu khung chat
       avatarText: "❤️",               // Chữ cái đầu hoặc icon làm avatar
-      introFireworkSeconds: 5,        // Số giây bắn pháo hoa mở đầu trước khi hiện chat
+      introFireworkSeconds: 8,        // Thời gian bắn pháo hoa rực rỡ mở đầu (5 - 10 giây)
 
-      // Danh sách từng đoạn chat sẽ lần lượt hiện ra:
-      // - text: Nội dung tin nhắn
-      // - delay: Thời gian chờ (mili-giây) trước khi tin nhắn hiện ra (1000 = 1 giây)
-      // - highlight: true nếu muốn làm nổi bật khung tin nhắn đó
+      // 1. Các đoạn chat lần lượt hiện ra:
       messages: [
         {
-          text: "Chào cậu! Vậy là một năm nữa lại sắp khép lại rồi...",
+          text: "Chào cậu! Vậy là một năm nữa lại khép lại rồi...",
           delay: 1400
         },
         {
-          text: "Cảm ơn cậu vì đã xuất hiện và đồng hành cùng mình trong suốt thời gian qua nhé.",
+          text: "Cảm ơn cậu vì đã luôn đồng hành và mang lại thật nhiều niềm vui trong suốt thời gian qua.",
           delay: 2200
         },
         {
-          text: "Bước sang năm mới, chúc cậu luôn mạnh khỏe, bình an, học tập/công việc hanh thông và lúc nào cũng giữ nụ cười trên môi! 🌟",
-          delay: 2600
+          text: "Bước sang năm mới, chúc cậu thật nhiều sức khỏe, bình an, mọi dự định đều thành công rực rỡ! 🌟",
+          delay: 2500
         },
         {
-          text: "Chúc mừng năm mới! Happy New Year 2027! 🎆🥂❤️",
-          delay: 2000,
+          text: "Chúc mừng năm mới! Happy New Year 2027! 🎆🥂",
+          delay: 1800,
           highlight: true
         }
-      ]
+      ],
+
+      // 2. Ảnh + lời nhắn xuất hiện dần ở đoạn kết:
+      finale: {
+        enabled: true,
+        // Điền tên file ảnh để cùng thư mục với index.html (ví dụ: "ky-niem.jpg") hoặc dán link ảnh online
+        imageUrl: "ky-niem.jpg",
+        captionTitle: "Khoảnh khắc đáng nhớ ✨",
+        captionText: "Gửi lại tấm hình này làm kỷ niệm cho năm cũ, và hẹn gặp nhau ở thật nhiều hành trình mới rực rỡ hơn phía trước nhé! ❤️",
+        delayBeforeShow: 1000 // Thời gian chờ sau tin nhắn cuối trước khi ảnh hiện dần (ms)
+      }
     };
     // =========================================================================
 
-    // Gán cấu hình vào giao diện
     document.getElementById("mainTitle").textContent = CONFIG.mainTitle;
     document.getElementById("subTitle").textContent = CONFIG.subTitle;
     document.getElementById("senderName").textContent = CONFIG.senderName;
     document.getElementById("avatarText").textContent = CONFIG.avatarText;
 
-    // --- PHẦN 1: HIỆU ỨNG PHÁO BÔNG (CANVAS) ---
+    // --- PHẦN 1: HIỆU ỨNG PHÁO BÔNG RỰC RỠ (CANVAS) ---
     const canvas = document.getElementById("fireworks");
     const ctx = canvas.getContext("2d");
     let width = (canvas.width = window.innerWidth);
@@ -336,27 +388,28 @@
 
     class Rocket {
       constructor(targetX, targetY) {
-        this.x = width * (0.2 + Math.random() * 0.6);
+        this.x = width * (0.15 + Math.random() * 0.7);
         this.y = height;
-        this.tx = targetX ?? width * (0.15 + Math.random() * 0.7);
-        this.ty = targetY ?? height * (0.12 + Math.random() * 0.35);
+        this.tx = targetX ?? width * (0.12 + Math.random() * 0.76);
+        this.ty = targetY ?? height * (0.1 + Math.random() * 0.38);
         const angle = Math.atan2(this.ty - this.y, this.tx - this.x);
-        const speed = 9 + Math.random() * 3;
+        const speed = 10 + Math.random() * 3.5;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
         this.hue = Math.floor(Math.random() * 360);
         this.trail = [];
+        this.isBig = Math.random() > 0.45;
       }
 
       update() {
         this.trail.push({ x: this.x, y: this.y });
-        if (this.trail.length > 6) this.trail.shift();
+        if (this.trail.length > 8) this.trail.shift();
 
         this.x += this.vx;
         this.y += this.vy;
 
         const dist = Math.hypot(this.tx - this.x, this.ty - this.y);
-        if (dist < 15 || this.vy >= 0) {
+        if (dist < 16 || this.vy >= 0) {
           this.explode();
           return false;
         }
@@ -369,32 +422,44 @@
           ctx.moveTo(this.trail[0].x, this.trail[0].y);
           ctx.lineTo(this.x, this.y);
         }
-        ctx.strokeStyle = `hsl(${this.hue}, 100%, 70%)`;
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = `hsl(${this.hue}, 100%, 75%)`;
+        ctx.lineWidth = this.isBig ? 3 : 2;
         ctx.stroke();
       }
 
       explode() {
-        const count = 65 + Math.floor(Math.random() * 30);
+        // Pháo lớn nổ nhiều hạt và có vòng kép
+        const count = this.isBig ? 110 : 75;
+        const secondHue = (this.hue + 45 + Math.random() * 90) % 360;
         for (let i = 0; i < count; i++) {
-          particles.push(new Particle(this.x, this.y, this.hue));
+          const useSecondColor = this.isBig && i % 3 === 0;
+          particles.push(
+            new Particle(
+              this.x,
+              this.y,
+              useSecondColor ? secondHue : this.hue,
+              this.isBig ? 7.8 : 5.8
+            )
+          );
         }
       }
     }
 
     class Particle {
-      constructor(x, y, hue) {
+      constructor(x, y, hue, maxSpeed) {
         this.x = x;
         this.y = y;
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 6 + 1;
+        const speed = Math.random() * maxSpeed + 1.2;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
-        this.friction = 0.96;
-        this.gravity = 0.045;
-        this.hue = hue + (Math.random() * 30 - 15);
+        this.friction = 0.955;
+        this.gravity = 0.042;
+        this.hue = hue + (Math.random() * 24 - 12);
         this.alpha = 1;
-        this.decay = Math.random() * 0.015 + 0.012;
+        this.decay = Math.random() * 0.013 + 0.01;
+        this.size = Math.random() * 1.8 + 1.5;
+        this.twinkle = Math.random() > 0.35;
       }
 
       update() {
@@ -409,10 +474,11 @@
 
       draw() {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, this.alpha);
+        const flicker = this.twinkle && this.alpha < 0.6 ? Math.random() * 0.5 + 0.5 : 1;
+        ctx.globalAlpha = Math.max(0, this.alpha * flicker);
         ctx.beginPath();
-        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = `hsl(${this.hue}, 100%, 65%)`;
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${this.hue}, 100%, 68%)`;
         ctx.fill();
         ctx.restore();
       }
@@ -422,29 +488,38 @@
       rockets.push(new Rocket(x, y));
     }
 
-    // Bấm vào màn hình hoặc nút để bắn pháo hoa
+    function launchSalvo(count = 5) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => launchFirework(), i * 180);
+      }
+    }
+
     canvas.addEventListener("click", (e) => {
       launchFirework(e.clientX, e.clientY);
     });
 
     document.getElementById("btnFirework").addEventListener("click", () => {
-      for (let i = 0; i < 4; i++) {
-        setTimeout(() => launchFirework(), i * 200);
-      }
+      launchSalvo(5);
     });
 
     let lastAutoLaunch = 0;
     let isIntroPhase = true;
 
     function animate(timestamp) {
-      ctx.fillStyle = "rgba(5, 5, 16, 0.22)";
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "rgba(4, 4, 13, 0.2)";
       ctx.fillRect(0, 0, width, height);
 
-      // Giai đoạn mở đầu bắn dày hơn, sau đó bắn nhẹ nhàng làm nền
-      const interval = isIntroPhase ? 450 : 1400;
+      // Chế độ hòa trộn ánh sáng giúp pháo hoa rực rỡ và chồng màu đẹp mắt
+      ctx.globalCompositeOperation = "lighter";
+
+      const interval = isIntroPhase ? 320 : 1200;
       if (timestamp - lastAutoLaunch > interval) {
         launchFirework();
-        if (isIntroPhase && Math.random() > 0.4) launchFirework();
+        if (isIntroPhase) {
+          launchFirework();
+          if (Math.random() > 0.45) launchFirework();
+        }
         lastAutoLaunch = timestamp;
       }
 
@@ -467,13 +542,11 @@
       requestAnimationFrame(animate);
     }
 
-    // Bắn loạt pháo đầu tiên ngay khi mở trang
-    for (let i = 0; i < 3; i++) {
-      setTimeout(() => launchFirework(), i * 300);
-    }
+    // Khai hỏa loạt đầu tiên ngay lập tức
+    launchSalvo(5);
     requestAnimationFrame(animate);
 
-    // --- PHẦN 2: CHUYỂN SANG HIỂN THỊ ĐOẠN CHAT ---
+    // --- PHẦN 2: CHẠY ĐOẠN CHAT & HIỆN DẦN ẢNH ĐOẠN KẾT ---
     const chatWrapper = document.getElementById("chatWrapper");
     const introBanner = document.getElementById("introBanner");
     const chatBody = document.getElementById("chatBody");
@@ -488,7 +561,6 @@
       for (const msg of CONFIG.messages) {
         if (currentRun !== chatRunId) return;
 
-        // Hiện bong bóng "đang nhập..."
         const typingEl = document.createElement("div");
         typingEl.className = "typing";
         typingEl.innerHTML = "<span></span><span></span><span></span>";
@@ -498,7 +570,6 @@
         await sleep(msg.delay);
         if (currentRun !== chatRunId) return;
 
-        // Xóa "đang nhập..." và hiện tin nhắn thật
         typingEl.remove();
         const msgEl = document.createElement("div");
         msgEl.className = "message" + (msg.highlight ? " highlight" : "");
@@ -507,19 +578,57 @@
         chatBody.scrollTop = chatBody.scrollHeight;
       }
 
-      // Bắn pháo hoa chúc mừng khi chạy xong tin nhắn cuối
-      for (let i = 0; i < 3; i++) {
-        setTimeout(() => launchFirework(), i * 250);
+      // Gần kết thúc: bắn pháo hoa cao trào + làm ảnh và lời nhắn hiện dần lên
+      if (CONFIG.finale && CONFIG.finale.enabled) {
+        await sleep(CONFIG.finale.delayBeforeShow);
+        if (currentRun !== chatRunId) return;
+
+        launchSalvo(6);
+
+        const finaleCard = document.createElement("div");
+        finaleCard.className = "finale-card";
+
+        const img = document.createElement("img");
+        img.src = CONFIG.finale.imageUrl;
+        img.alt = CONFIG.finale.captionTitle;
+        // Ẩn thẻ img nếu chưa upload ảnh đúng tên để không bị vỡ khung
+        img.onerror = () => { img.style.display = "none"; };
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "finale-caption-title";
+        titleEl.textContent = CONFIG.finale.captionTitle;
+
+        const textEl = document.createElement("div");
+        textEl.className = "finale-caption-text";
+        textEl.textContent = CONFIG.finale.captionText;
+
+        finaleCard.appendChild(img);
+        finaleCard.appendChild(titleEl);
+        finaleCard.appendChild(textEl);
+        chatBody.appendChild(finaleCard);
+
+        // Kích hoạt hiệu ứng xuất hiện dần sau 1 frame render
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            finaleCard.classList.add("visible");
+            chatBody.scrollTop = chatBody.scrollHeight;
+          });
+        });
       }
     }
 
-    // Hết thời gian pháo hoa mở đầu -> thu nhỏ tiêu đề & mở khung chat
+    // Cao trào pháo hoa ở 1.5 giây cuối trước khi mở khung chat
+    const introMs = CONFIG.introFireworkSeconds * 1000;
+    if (introMs > 2000) {
+      setTimeout(() => launchSalvo(6), introMs - 1500);
+    }
+
     setTimeout(() => {
       isIntroPhase = false;
       introBanner.classList.add("minimized");
       chatWrapper.classList.add("active");
       playChatSequence();
-    }, CONFIG.introFireworkSeconds * 1000);
+    }, introMs);
 
     document.getElementById("btnReplay").addEventListener("click", () => {
       playChatSequence();
