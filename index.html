@@ -651,7 +651,7 @@
       mainTitle: "Happy New Year 2027",
       introFireworkSeconds: 7,        // Thời gian pháo hoa bắn mở đầu (giây)
       introFireworkIntervalMs: 380,   // Nhịp bắn mở đầu dày và rực rỡ hơn (ms)
-      fireworkIntervalMs: 1550,       // Nhịp bắn nền sau khi hiện tâm tư (ms)
+      fireworkIntervalMs: 1450,       // Nhịp bắn nền hài hòa sau khi hiện tâm tư (ms)
 
       // 1. Cấu hình ảnh hiển thị song song bên trái:
       imageUrl: "ky-niem.jpg",        // Tên file ảnh cùng thư mục với index.html (hoặc link ảnh online)
@@ -1608,7 +1608,7 @@
         this.ty = Math.max(82, targetY ?? height * (0.12 + Math.random() * 0.30));
 
         this.gravity = 0.085;
-        this.totalFrames = Math.floor(36 + Math.random() * 10);
+        this.totalFrames = Math.floor(40 + Math.random() * 8);
         this.elapsedFrames = 0;
 
         this.vx = (this.tx - this.x) / this.totalFrames;
@@ -2183,7 +2183,7 @@
         const pickType = forcedType ?? shapes[i % shapes.length];
         setTimeout(() => {
           rockets.push(new Rocket(startX, targetX, targetY, pickType));
-        }, i * 135);
+        }, i * 115);
       }
     }
 
@@ -2206,6 +2206,7 @@
 
     let lastAutoLaunch = performance.now();
     let isIntroPhase = true;
+    let pauseAutoLaunch = false;
 
     // Chi tiết sống động của thành phố: đèn báo không lưu nhấp nháy, ánh đèn lung linh dưới sông
     function drawLiveCity(t) {
@@ -2293,14 +2294,14 @@
         else flashes[i].draw(trailCtx);
       }
 
-      // Khúc đầu bắn dày nhiều đợt liên tục, sau đó bắn đều làm nền
+      // Khúc đầu bắn dày nhiều đợt liên tục, tạm ngắt nhẹ trước cao trào hiện chữ rồi bắn nền hài hòa
       const currentInterval = isIntroPhase ? CONFIG.introFireworkIntervalMs : CONFIG.fireworkIntervalMs;
-      if (timestamp - lastAutoLaunch > currentInterval) {
+      if (!pauseAutoLaunch && timestamp - lastAutoLaunch > currentInterval) {
         launchFirework();
         if (isIntroPhase) {
-          setTimeout(() => launchFirework(), 130);
+          setTimeout(() => { if (!pauseAutoLaunch) launchFirework(); }, 130);
           if (Math.random() > 0.38) {
-            setTimeout(() => launchFirework(), 260);
+            setTimeout(() => { if (!pauseAutoLaunch) launchFirework(); }, 260);
           }
         }
         lastAutoLaunch = timestamp;
@@ -2413,22 +2414,28 @@
 
     function triggerSynchronizedReveal() {
       isIntroPhase = false;
+      pauseAutoLaunch = false;
+      lastAutoLaunch = performance.now() + 700;
 
       // Kích hoạt animation xuất hiện đồng thời cho Tiêu đề, Ảnh và Khung tâm tư
       heroBanner.classList.add("active");
       showcaseWrapper.classList.add("active");
 
-      // Thắp loạt pháo hoa rực rỡ khi ảnh và tâm tư xuất hiện
-      launchFanSalvo(5);
-      setTimeout(() => launchFanSalvo(5, "willow"), 1150);
+      // Nối tiếp đợt pháo liễu rủ vàng ròng nở trọn lúc hiệu ứng hiện chữ vừa hoàn tất
+      setTimeout(() => launchFanSalvo(5, "willow"), 380);
 
       playThoughtsSequence();
     }
 
     const introMs = CONFIG.introFireworkSeconds * 1000;
+    // Phóng loạt pháo chào mừng trước mốc hiện chữ 0.72s để pháo bung nở khớp đúng lúc chữ hiện lên
+    setTimeout(() => {
+      pauseAutoLaunch = true;
+      launchFanSalvo(5);
+    }, Math.max(0, introMs - 720));
     setTimeout(triggerSynchronizedReveal, introMs);
 
-    // Nút Đọc lại chạy lại toàn bộ hiệu ứng xuất hiện đồng bộ
+    // Nút Đọc lại phóng pháo trước 0.72s để điểm nổ khớp đúng khoảnh khắc hiện lại chữ & ảnh
     document.getElementById("btnReplay").addEventListener("click", () => {
       initAudio();
       heroBanner.classList.remove("active");
@@ -2437,12 +2444,17 @@
 
       void heroBanner.offsetWidth;
 
+      pauseAutoLaunch = true;
+      launchFanSalvo(5);
+
       setTimeout(() => {
+        pauseAutoLaunch = false;
+        lastAutoLaunch = performance.now() + 700;
         heroBanner.classList.add("active");
         showcaseWrapper.classList.add("active");
-        launchFanSalvo(5);
+        setTimeout(() => launchFanSalvo(5, "willow"), 380);
         playThoughtsSequence();
-      }, 150);
+      }, 720);
     });
   </script>
 </body>
