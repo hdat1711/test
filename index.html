@@ -650,7 +650,8 @@
     const CONFIG = {
       mainTitle: "Happy New Year 2027",
       introFireworkSeconds: 7,        // Thời gian pháo hoa bắn mở đầu (giây)
-      fireworkIntervalMs: 1650,       // Tốc độ bắn pháo hoa đều đặn từ đầu tới cuối (ms)
+      introFireworkIntervalMs: 850,   // Nhịp bắn mở đầu nhiều hơn một chút (ms)
+      fireworkIntervalMs: 1650,       // Nhịp bắn nền sau khi hiện tâm tư (ms)
 
       // 1. Cấu hình ảnh hiển thị song song bên trái:
       imageUrl: "ky-niem.jpg",        // Tên file ảnh cùng thư mục với index.html (hoặc link ảnh online)
@@ -1854,6 +1855,7 @@
     });
 
     let lastAutoLaunch = performance.now();
+    let isIntroPhase = true;
 
     // Chi tiết sống động của thành phố: đèn báo không lưu nhấp nháy, ánh đèn lung linh dưới sông
     function drawLiveCity(t) {
@@ -1941,9 +1943,13 @@
         else flashes[i].draw(trailCtx);
       }
 
-      // Giữ nguyên tốc độ bắn chầm chậm, đều đặn từ đầu tới cuối
-      if (timestamp - lastAutoLaunch > CONFIG.fireworkIntervalMs) {
+      // Khúc đầu bắn nhiều hơn một chút, sau đó bắn đều làm nền
+      const currentInterval = isIntroPhase ? CONFIG.introFireworkIntervalMs : CONFIG.fireworkIntervalMs;
+      if (timestamp - lastAutoLaunch > currentInterval) {
         launchFirework();
+        if (isIntroPhase && Math.random() > 0.5) {
+          setTimeout(() => launchFirework(), 240);
+        }
         lastAutoLaunch = timestamp;
       }
 
@@ -2008,11 +2014,14 @@
       requestAnimationFrame(animate);
     }
 
-    // Mở màn bắn chầm chậm từng quả một theo đúng nhịp
+    // Mở màn bắn đôi pháo hoa nối nhịp để khúc đầu sinh động hơn một chút
     setTimeout(() => {
-      launchFirework(width * 0.28, height * 0.24, "chrysanthemum");
+      launchFirework(width * 0.26, height * 0.25, "chrysanthemum");
       lastAutoLaunch = performance.now();
-    }, 300);
+    }, 250);
+    setTimeout(() => {
+      launchFirework(width * 0.42, height * 0.20, "doubleRing");
+    }, 650);
     requestAnimationFrame(animate);
 
     // =========================================================================
@@ -2051,16 +2060,23 @@
     }
 
     function triggerSynchronizedReveal() {
+      isIntroPhase = false;
+
       // Kích hoạt animation xuất hiện đồng thời cho Tiêu đề, Ảnh và Khung tâm tư
       heroBanner.classList.add("active");
       showcaseWrapper.classList.add("active");
+
+      // Bắn loạt đại lễ giống nút "🎆 Bắn đại lễ" ngay khi ảnh và tâm tư hiện lên
+      launchFanSalvo(5);
+      setTimeout(() => launchFanSalvo(5, "willow"), 1150);
+
       playThoughtsSequence();
     }
 
     const introMs = CONFIG.introFireworkSeconds * 1000;
     setTimeout(triggerSynchronizedReveal, introMs);
 
-    // Nút Đọc lại chạy lại toàn bộ hiệu ứng xuất hiện đồng bộ
+    // Nút Đọc lại chạy lại toàn bộ hiệu ứng xuất hiện đồng bộ kèm loạt pháo đại lễ
     document.getElementById("btnReplay").addEventListener("click", () => {
       initAudio();
       heroBanner.classList.remove("active");
@@ -2072,6 +2088,7 @@
       setTimeout(() => {
         heroBanner.classList.add("active");
         showcaseWrapper.classList.add("active");
+        launchFanSalvo(5);
         playThoughtsSequence();
       }, 150);
     });
