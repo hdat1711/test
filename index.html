@@ -60,7 +60,7 @@
       cursor: pointer;
     }
 
-    /* Khung sân khấu chính chứa đồng thời Tiêu đề + Ảnh + Tâm tư */
+    /* Khung sân khấu chính chứa Tiêu đề + Bao lì xì / Tờ giấy thư */
     .stage {
       position: relative;
       z-index: 3;
@@ -76,15 +76,15 @@
       pointer-events: none;
     }
 
-    /* Tiêu đề Happy New Year 2027 xuất hiện cùng lúc với ảnh và tâm tư */
+    /* Tiêu đề Happy New Year 2027 (chỉ hiện sau khi mở bao lì xì) */
     .hero-banner {
       text-align: center;
       pointer-events: none;
       flex-shrink: 0;
       opacity: 0;
-      transform: translateY(-24px) scale(0.9);
+      transform: translateY(-28px) scale(0.9);
       filter: blur(8px);
-      transition: opacity 1.6s ease, transform 1.6s var(--ease-out), filter 1.6s ease;
+      transition: opacity 1.4s ease, transform 1.4s var(--ease-out), filter 1.4s ease;
     }
 
     .hero-banner.active {
@@ -114,7 +114,6 @@
         drop-shadow(0 0 46px rgba(244, 63, 94, 0.28));
     }
 
-    /* Lấp lánh hai bên tiêu đề */
     .hero-banner h1::before,
     .hero-banner h1::after {
       content: "✦";
@@ -130,7 +129,6 @@
     .hero-banner h1::before { left: -0.35em; margin-top: -0.9em; }
     .hero-banner h1::after  { right: -0.35em; margin-top: 0.1em; animation-delay: 1.1s; }
 
-    /* Đường kẻ ánh vàng dưới tiêu đề */
     .hero-banner::after {
       content: "";
       display: block;
@@ -141,91 +139,429 @@
       box-shadow: 0 0 14px rgba(253, 224, 71, 0.75);
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 1.8s var(--ease-out) 0.5s;
+      transition: transform 1.6s var(--ease-out) 0.4s;
     }
     .hero-banner.active::after {
       transform: scaleX(1);
     }
 
-    /* Khung trình bày song song: Ảnh bên trái - Tâm tư bên phải */
-    .showcase-wrapper {
+    /* Khu vực trung tâm chứa Bao lì xì (trước) và Tờ giấy mở ra (sau) */
+    .content-area {
       position: relative;
-      width: 94%;
-      max-width: 940px;
+      width: 100%;
       height: 73vh;
       height: 73dvh;
       max-height: 560px;
-      background:
-        radial-gradient(120% 90% at 0% 0%, rgba(251, 191, 36, 0.11), transparent 55%),
-        radial-gradient(110% 90% at 100% 100%, rgba(236, 72, 153, 0.12), transparent 55%),
-        linear-gradient(160deg, rgba(14, 20, 42, 0.68), rgba(6, 9, 22, 0.74));
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      border-radius: 28px;
-      box-shadow:
-        0 40px 80px -20px rgba(0, 0, 0, 0.9),
-        0 0 0 1px rgba(255, 255, 255, 0.05),
-        0 0 70px -12px rgba(251, 146, 60, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(32px) scale(0.95);
-      filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1600px;
       pointer-events: none;
-      transition: opacity 1.6s ease, transform 1.6s var(--ease-out), filter 1.6s ease;
     }
 
-    /* Viền gradient ánh vàng - hồng */
-    .showcase-wrapper::before {
-      content: "";
+    /* =====================================================================
+       BAO LÌ XÌ ĐỎ (HIỆN SAU HOA MAI VÀNG RƠI XUỐNG)
+       ===================================================================== */
+    .lixi-container {
       position: absolute;
       inset: 0;
-      z-index: 3;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(145deg, rgba(253, 224, 71, 0.6), rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0.05) 70%, rgba(236, 72, 153, 0.55));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(-38px) scale(0.86);
+      filter: blur(8px);
       pointer-events: none;
+      transition: opacity 1.8s ease, transform 1.8s var(--ease-out), filter 1.6s ease;
     }
 
-    .showcase-wrapper.active {
+    .lixi-container.active {
       opacity: 1;
       transform: translateY(0) scale(1);
       filter: blur(0);
       pointer-events: auto;
     }
 
-    /* Cột trái: Khung ảnh kỷ niệm */
+    .lixi-container.opened {
+      opacity: 0;
+      transform: translateY(24px) scale(1.06);
+      filter: blur(6px);
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.65s var(--ease-out), filter 0.65s ease;
+    }
+
+    .lixi-envelope {
+      position: relative;
+      width: clamp(235px, 60vw, 285px);
+      height: clamp(335px, 48vh, 405px);
+      border-radius: 20px;
+      cursor: pointer;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      animation: lixiFloat 3.4s ease-in-out infinite;
+      transition: transform 0.6s var(--ease-out), filter 0.35s ease;
+      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 38px rgba(220, 38, 38, 0.36));
+    }
+
+    .lixi-envelope:hover {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 32px 52px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 48px rgba(251, 191, 36, 0.45));
+    }
+
+    .lixi-envelope:active {
+      transform: scale(0.98);
+    }
+
+    .lixi-envelope.opening {
+      animation: none;
+      cursor: default;
+    }
+
+    .lixi-envelope.pulling {
+      transform: translateY(68px) scale(0.94);
+    }
+
+    /* Mặt lưng bên trong bao lì xì (tạo khe hở thật khi rút tờ giấy ra) */
+    .lixi-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.5);
+      z-index: 1;
+    }
+
+    /* Tờ giấy gấp nằm bên trong bao lì xì, trượt rút lên khi mở */
+    .lixi-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 26px;
+      height: 230px;
+      border-radius: 12px;
+      background:
+        linear-gradient(90deg, rgba(180, 83, 9, 0.04) 0%, rgba(180, 83, 9, 0.14) 50%, rgba(180, 83, 9, 0.04) 100%),
+        linear-gradient(160deg, #fffdf7 0%, #fbf0d9 60%, #f3dfb8 100%);
+      border: 1.5px solid rgba(185, 28, 28, 0.35);
+      box-shadow:
+        inset 0 0 0 6px rgba(253, 224, 71, 0.25),
+        0 -8px 26px rgba(0, 0, 0, 0.35);
+      transform: translateY(22px) scale(0.94);
+      opacity: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px;
+      transition: transform 0.85s var(--ease-out), opacity 0.45s ease, box-shadow 0.6s ease;
+    }
+
+    /* Nếp gấp dọc ở giữa tờ giấy khi vừa rút ra */
+    .lixi-letter::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(146, 64, 14, 0.28), transparent);
+    }
+
+    .lixi-letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    .lixi-letter-sub {
+      font-size: 0.78rem;
+      color: #92400e;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .lixi-envelope.opening .lixi-letter {
+      opacity: 1;
+      transform: translateY(-28px) scale(0.97);
+    }
+
+    .lixi-envelope.pulling .lixi-letter {
+      opacity: 1;
+      transform: translateY(-195px) scale(1.12);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(253, 224, 71, 0.35);
+    }
+
+    /* Thân mặt trước bao lì xì */
+    .lixi-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background:
+        radial-gradient(120% 80% at 50% 15%, rgba(254, 215, 170, 0.16), transparent 55%),
+        radial-gradient(90% 90% at 50% 95%, rgba(69, 10, 10, 0.65), transparent 65%),
+        linear-gradient(160deg, #dc2626 0%, #b91c1c 48%, #7f1d1d 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.72);
+      box-shadow:
+        inset 0 0 0 8px rgba(127, 29, 29, 0.45),
+        inset 0 0 0 9.5px rgba(253, 224, 71, 0.36),
+        inset 0 2px 18px rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 26px 20px 30px;
+      z-index: 3;
+      transition: opacity 0.6s ease;
+    }
+
+    .lixi-envelope.pulling .lixi-body {
+      opacity: 0.78;
+    }
+
+    .lixi-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    .lixi-body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent, rgba(254, 240, 138, 0.28), transparent);
+      transform: skewX(-18deg);
+      animation: lixiSheen 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .lixi-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 68%, #991b1b 100%);
+      border-radius: 20px 20px 50% 50% / 20px 20px 44px 44px;
+      border-bottom: 2px solid rgba(253, 224, 71, 0.85);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform-origin: top center;
+      transition: transform 0.65s var(--ease-out), z-index 0s linear 0.28s;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .lixi-envelope.opening .lixi-flap {
+      transform: rotateX(-170deg);
+      z-index: 1;
+    }
+
+    .lixi-seal {
+      position: relative;
+      bottom: -27px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fef9c3 0%, #facc15 48%, #b45309 100%);
+      border: 2px solid #fef08a;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.48),
+        0 0 22px rgba(253, 224, 71, 0.65),
+        inset 0 0 0 3px rgba(146, 64, 14, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c2d12;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .lixi-seal::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(253, 224, 71, 0.7);
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+
+    .lixi-envelope.opening .lixi-seal {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .lixi-text-group {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .lixi-main-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.95rem, 5vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(69, 10, 10, 0.75)) drop-shadow(0 0 12px rgba(253, 224, 71, 0.42));
+    }
+
+    .lixi-year {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      color: #fef08a;
+      opacity: 0.95;
+      text-shadow: 0 1px 4px rgba(69, 10, 10, 0.8);
+    }
+
+    .lixi-divider {
+      width: 96px;
+      height: 1.5px;
+      margin: 4px 0;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.85), transparent);
+    }
+
+    .lixi-sub {
+      font-size: 0.78rem;
+      color: rgba(254, 240, 138, 0.9);
+      letter-spacing: 0.04em;
+    }
+
+    .lixi-hint {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 16px rgba(251, 191, 36, 0.45);
+      animation: hintPulse 2.2s ease-in-out infinite;
+      transition: opacity 0.4s ease;
+    }
+
+    .lixi-container.opening-hide-hint .lixi-hint {
+      opacity: 0;
+    }
+
+    /* =====================================================================
+       TỜ GIẤY THƯ MỞ RA: ẢNH BÊN TRÁI & TÂM TƯ BÊN PHẢI NẰM TRÊN TỜ GIẤY
+       ===================================================================== */
+    .showcase-wrapper {
+      position: relative;
+      width: 94%;
+      max-width: 940px;
+      height: 100%;
+      /* Chất liệu giấy thư kem ấm có ánh vân nhẹ và nếp gấp ở giữa */
+      background:
+        linear-gradient(90deg, transparent 44.5%, rgba(146, 64, 14, 0.08) 45.4%, rgba(255, 255, 255, 0.45) 45.7%, transparent 47%),
+        radial-gradient(120% 90% at 0% 0%, rgba(255, 251, 235, 0.95), transparent 60%),
+        radial-gradient(110% 90% at 100% 100%, rgba(234, 179, 8, 0.14), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(146, 64, 14, 0.018) 0px, rgba(146, 64, 14, 0.018) 1px, transparent 1px, transparent 28px),
+        linear-gradient(160deg, #fdf7ea 0%, #f8ebd2 52%, #f1dfb9 100%);
+      color: #3f1d0b;
+      border-radius: 18px;
+      box-shadow:
+        0 35px 75px -16px rgba(0, 0, 0, 0.88),
+        0 0 0 1.5px rgba(185, 28, 28, 0.48),
+        0 0 55px -10px rgba(251, 191, 36, 0.34),
+        inset 0 0 42px rgba(180, 83, 9, 0.14);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      overflow: hidden;
+      opacity: 0;
+      transform-origin: center center;
+      transform: scaleX(0.28) scaleY(0.42) rotateX(18deg) translateY(-18px);
+      filter: blur(4px);
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 1.25s var(--ease-out), filter 0.95s ease;
+    }
+
+    /* Viền chỉ đỏ ánh kim bên trong mép tờ giấy thư Tết */
+    .showcase-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      z-index: 4;
+      border-radius: 12px;
+      border: 1.5px solid rgba(185, 28, 28, 0.32);
+      box-shadow: inset 0 0 0 3px rgba(217, 119, 6, 0.12);
+      pointer-events: none;
+    }
+
+    .showcase-wrapper.active {
+      opacity: 1;
+      transform: scaleX(1) scaleY(1) rotateX(0deg) translateY(0);
+      filter: blur(0);
+      pointer-events: auto;
+    }
+
+    /* Trang trái của tờ giấy: Ảnh kỷ niệm dán trên giấy */
     .photo-pane {
       position: relative;
-      padding: 24px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.28));
-      border-right: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 28px 26px 24px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.32), rgba(217, 119, 6, 0.06));
+      border-right: 1px dashed rgba(146, 64, 14, 0.22);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    /* Miếng băng dính giấy trang trí ở đỉnh ảnh */
+    .photo-pane::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 18px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      border-radius: 2px;
+      z-index: 5;
+      pointer-events: none;
     }
 
     .photo-frame {
       width: 100%;
-      height: 100%;
-      max-height: 430px;
-      border-radius: 20px;
+      flex: 1;
+      min-height: 0;
+      max-height: 405px;
+      padding: 8px;
+      border-radius: 14px;
       overflow: hidden;
       position: relative;
-      border: 1px solid rgba(253, 224, 71, 0.42);
+      background: #fffdf9;
+      border: 1px solid rgba(180, 83, 9, 0.24);
       box-shadow:
-        0 0 0 6px rgba(255, 255, 255, 0.035),
-        0 0 0 7px rgba(253, 224, 71, 0.16),
-        0 20px 44px rgba(0, 0, 0, 0.68),
-        0 0 56px -8px rgba(251, 191, 36, 0.28);
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.12), rgba(236, 72, 153, 0.1));
+        0 14px 28px -8px rgba(69, 26, 3, 0.32),
+        0 2px 6px rgba(69, 26, 3, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,10 +571,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 8px;
       display: block;
       opacity: 0;
-      transform: scale(1.07);
-      transition: opacity 1.8s ease, transform 2.4s var(--ease-out);
+      transform: scale(1.06);
+      transition: opacity 0.55s ease, transform 2.4s var(--ease-out);
     }
 
     .showcase-wrapper.active .photo-frame img {
@@ -247,18 +584,19 @@
       animation: kenburns 26s ease-in-out 2.4s infinite alternate;
     }
 
-    /* Viền tối nhẹ quanh ảnh cho chiều sâu */
+    .showcase-wrapper.active .photo-frame img.switching {
+      opacity: 0;
+    }
+
     .photo-frame::after {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: 8px;
       pointer-events: none;
-      border-radius: inherit;
-      background: radial-gradient(120% 100% at 50% 40%, transparent 58%, rgba(0, 0, 0, 0.38) 100%);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: radial-gradient(120% 100% at 50% 40%, transparent 62%, rgba(69, 26, 3, 0.22) 100%);
     }
 
-    /* Vệt sáng quét qua ảnh khi xuất hiện */
     .photo-frame::before {
       content: "";
       position: absolute;
@@ -268,18 +606,102 @@
       width: 50%;
       z-index: 2;
       pointer-events: none;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.36), transparent);
       transform: translateX(0) skewX(-18deg);
       opacity: 0;
     }
     .showcase-wrapper.active .photo-frame::before {
-      animation: sheenSweep 2.4s ease 1.7s 1 forwards;
+      animation: sheenSweep 2.4s ease 1.1s 1 forwards;
+    }
+
+    /* Nút chuyển ảnh trái/phải & bộ đếm ảnh */
+    .photo-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      background: rgba(127, 29, 29, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fef08a;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.88;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .photo-nav:hover {
+      opacity: 1;
+      background: rgba(153, 27, 27, 0.92);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .photo-nav:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .photo-nav.prev { left: 16px; }
+    .photo-nav.next { right: 16px; }
+    .photo-nav.hidden { display: none; }
+
+    .photo-counter {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(127, 29, 29, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      color: #fef08a;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .photo-counter.hidden { display: none; }
+
+    .photo-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .photo-dots.hidden { display: none; }
+
+    .photo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(153, 27, 27, 0.28);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.3s var(--ease-out), background 0.3s ease;
+    }
+
+    .photo-dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, #b91c1c, #d97706);
+      box-shadow: 0 0 8px rgba(185, 28, 28, 0.38);
     }
 
     .photo-fallback {
       padding: 24px;
       text-align: center;
-      color: rgba(255, 255, 255, 0.66);
+      color: #78350f;
       font-size: 0.88rem;
       line-height: 1.55;
       display: none;
@@ -287,33 +709,33 @@
 
     .photo-caption {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--gold);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #991b1b;
       text-align: center;
       letter-spacing: 0.2px;
-      text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
       opacity: 0;
-      transition: opacity 1.8s ease 0.3s;
+      transition: opacity 0.6s ease;
+      flex-shrink: 0;
     }
 
     .showcase-wrapper.active .photo-caption {
       opacity: 1;
     }
 
-    /* Cột phải: Phần tâm tư của bản thân */
+    /* Trang phải của tờ giấy: Tâm tư viết trên giấy */
     .thoughts-pane {
       display: flex;
       flex-direction: column;
       height: 100%;
       min-height: 0;
       overflow: hidden;
+      padding: 8px 8px 6px 0;
     }
 
     .thoughts-header {
-      padding: 16px 22px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 24px 13px;
+      border-bottom: 1px dashed rgba(146, 64, 14, 0.25);
       display: flex;
       align-items: center;
       gap: 13px;
@@ -325,14 +747,15 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 1.1rem;
+      color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 0 20px rgba(236, 72, 153, 0.55);
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35), 0 0 0 2px rgba(254, 240, 138, 0.7);
     }
 
     .avatar::after {
@@ -340,31 +763,31 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 1px solid rgba(253, 224, 71, 0.5);
+      border: 1px solid rgba(185, 28, 28, 0.38);
       animation: pulseRing 2.8s ease-out infinite;
     }
 
     .sender-info h2 {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: #f8fafc;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #7f1d1d;
       letter-spacing: 0.1px;
     }
 
     .sender-info span {
-      font-size: 0.78rem;
-      color: var(--gold);
-      opacity: 0.92;
+      font-size: 0.8rem;
+      color: #92400e;
+      font-weight: 500;
     }
 
     .thoughts-body {
       flex: 1;
       min-height: 0;
-      padding: 20px 22px;
+      padding: 18px 24px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       scroll-behavior: smooth;
     }
 
@@ -372,7 +795,7 @@
       width: 5px;
     }
     .thoughts-body::-webkit-scrollbar-thumb {
-      background: linear-gradient(to bottom, rgba(253, 224, 71, 0.4), rgba(236, 72, 153, 0.35));
+      background: linear-gradient(to bottom, rgba(185, 28, 28, 0.4), rgba(217, 119, 6, 0.45));
       border-radius: 10px;
     }
 
@@ -381,14 +804,17 @@
       align-self: flex-start;
       flex-shrink: 0;
       max-width: 100%;
-      padding: 13px 18px;
-      border-radius: 6px 20px 20px 20px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 11px 16px;
+      border-radius: 4px 14px 14px 14px;
+      background: rgba(255, 253, 245, 0.65);
+      border-left: 3px solid rgba(185, 28, 28, 0.55);
+      border-top: 1px solid rgba(180, 83, 9, 0.14);
+      border-right: 1px solid rgba(180, 83, 9, 0.14);
+      border-bottom: 1px solid rgba(180, 83, 9, 0.14);
+      box-shadow: 0 3px 10px -4px rgba(120, 53, 15, 0.15);
       font-size: 0.96rem;
       line-height: 1.65;
-      color: #f1f5f9;
+      color: #451a03;
       opacity: 0;
       transform: translateY(12px);
       animation: fadeSlideUp 0.9s var(--ease-out) forwards;
@@ -397,14 +823,12 @@
 
     .thought-item.highlight {
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(236, 72, 153, 0.32));
-      border-color: rgba(253, 224, 71, 0.5);
-      color: #fef9c3;
-      font-weight: 600;
-      box-shadow:
-        0 10px 30px -10px rgba(236, 72, 153, 0.55),
-        0 0 30px -6px rgba(251, 191, 36, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(245, 158, 11, 0.18));
+      border-left: 3.5px solid #b91c1c;
+      border-color: rgba(185, 28, 28, 0.35);
+      color: #991b1b;
+      font-weight: 700;
+      box-shadow: 0 6px 18px -6px rgba(185, 28, 28, 0.25);
     }
 
     .thought-item.highlight::after {
@@ -414,31 +838,29 @@
       bottom: 0;
       left: -40%;
       width: 35%;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
       transform: skewX(-18deg);
       animation: bubbleSheen 3.6s ease-in-out 1s infinite;
       pointer-events: none;
     }
 
-    /* Hiệu ứng đang viết tâm tư ... */
     .writing-indicator {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
-      padding: 13px 17px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px 18px 18px 18px;
+      padding: 12px 16px;
+      background: rgba(255, 253, 245, 0.65);
+      border: 1px solid rgba(180, 83, 9, 0.18);
+      border-radius: 4px 14px 14px 14px;
       width: fit-content;
     }
 
     .writing-indicator span {
       width: 6px;
       height: 6px;
-      background: rgba(253, 224, 71, 0.9);
+      background: #b91c1c;
       border-radius: 50%;
-      box-shadow: 0 0 8px rgba(253, 224, 71, 0.6);
       animation: bounce 1.3s infinite ease-in-out;
     }
 
@@ -446,13 +868,12 @@
     .writing-indicator span:nth-child(3) { animation-delay: 0.3s; }
 
     .thoughts-footer {
-      padding: 12px 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 22px 14px;
+      border-top: 1px dashed rgba(146, 64, 14, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.34));
       flex-shrink: 0;
     }
 
@@ -461,24 +882,24 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      padding: 9px 15px;
+      background: rgba(255, 253, 245, 0.85);
+      border: 1px solid rgba(180, 83, 9, 0.32);
+      color: #7c2d12;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 3px 10px -4px rgba(120, 53, 15, 0.2);
       transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .btn-action:hover {
       transform: translateY(-1px);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
-      border-color: rgba(253, 224, 71, 0.55);
-      box-shadow: 0 8px 22px -8px rgba(251, 191, 36, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      background: #fffbeb;
+      border-color: #b91c1c;
+      box-shadow: 0 6px 16px -6px rgba(185, 28, 28, 0.3);
     }
 
     .btn-action:active {
@@ -486,13 +907,18 @@
     }
 
     .btn-action:focus-visible {
-      outline: 2px solid rgba(253, 224, 71, 0.85);
+      outline: 2px solid #b91c1c;
       outline-offset: 2px;
     }
 
     #btnFirework {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.38), rgba(236, 72, 153, 0.38));
-      border-color: rgba(253, 224, 71, 0.42);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: rgba(253, 224, 71, 0.65);
+      color: #fef9c3;
+    }
+
+    #btnFirework:hover {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
     }
 
     /* Tối ưu trên màn hình điện thoại dọc */
@@ -504,26 +930,49 @@
       .hero-banner h1 {
         font-size: 2.3rem;
       }
-      .showcase-wrapper {
-        grid-template-columns: 1fr;
-        grid-template-rows: 37% 63%;
+      .content-area {
         height: 82vh;
         height: 82dvh;
         max-height: none;
-        border-radius: 24px;
+      }
+      .showcase-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: 39% 61%;
+        border-radius: 16px;
+        background:
+          radial-gradient(120% 90% at 0% 0%, rgba(255, 251, 235, 0.95), transparent 60%),
+          repeating-linear-gradient(0deg, rgba(146, 64, 14, 0.018) 0px, rgba(146, 64, 14, 0.018) 1px, transparent 1px, transparent 28px),
+          linear-gradient(160deg, #fdf7ea 0%, #f8ebd2 52%, #f1dfb9 100%);
+      }
+      .showcase-wrapper::before {
+        inset: 6px;
       }
       .photo-pane {
-        padding: 14px 16px 8px;
+        padding: 16px 16px 8px;
         border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px dashed rgba(146, 64, 14, 0.25);
         gap: 6px;
+      }
+      .photo-pane::before {
+        top: 10px;
+        width: 60px;
+        height: 14px;
       }
       .photo-frame {
         max-height: 100%;
-        border-radius: 16px;
+        padding: 6px;
+        border-radius: 12px;
+      }
+      .photo-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 1.1rem;
       }
       .photo-caption {
-        font-size: 1.05rem;
+        font-size: 1.08rem;
+      }
+      .thoughts-pane {
+        padding: 0 6px 6px;
       }
       .thoughts-header {
         padding: 10px 16px;
@@ -533,14 +982,14 @@
         height: 38px;
       }
       .thoughts-body {
-        padding: 14px 16px;
+        padding: 12px 16px;
       }
       .thoughts-footer {
-        padding: 10px 12px;
+        padding: 10px 14px;
       }
       .btn-action {
-        padding: 8px 11px;
-        font-size: 0.78rem;
+        padding: 7px 10px;
+        font-size: 0.77rem;
       }
     }
 
@@ -551,6 +1000,21 @@
     @keyframes floatText {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-4px); }
+    }
+
+    @keyframes lixiFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes lixiSheen {
+      0%, 55% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
     }
 
     @keyframes twinkleSpark {
@@ -595,7 +1059,9 @@
       .hero-banner h1::after,
       .avatar::after,
       .thought-item.highlight::after,
-      .showcase-wrapper.active .photo-frame img {
+      .showcase-wrapper.active .photo-frame img,
+      .lixi-envelope,
+      .lixi-body::after {
         animation: none;
       }
     }
@@ -606,38 +1072,85 @@
   <canvas id="fireworks"></canvas>
 
   <div class="stage">
-    <!-- Tiêu đề xuất hiện cùng lúc với ảnh và tâm tư -->
+    <!-- Tiêu đề chỉ xuất hiện sau khi mở bao lì xì và tờ giấy mở ra -->
     <div class="hero-banner" id="heroBanner">
       <h1 id="mainTitle">Happy New Year 2027</h1>
     </div>
 
-    <!-- Khung song song: Ảnh bên trái + Tâm tư bên phải -->
-    <div class="showcase-wrapper" id="showcaseWrapper">
-      <div class="photo-pane">
-        <div class="photo-frame">
-          <img id="memoryImage" src="" alt="Kỷ niệm năm mới" decoding="async" />
-          <div class="photo-fallback" id="photoFallback">
-            Chưa tìm thấy file ảnh.<br>Hãy đặt ảnh vào cùng thư mục với <b>index.html</b> và sửa tên trong mục <b>imageUrl</b>.
+    <div class="content-area">
+      <!-- Bao lì xì đỏ in chữ Happy New Year - chạm để mở -->
+      <div class="lixi-container" id="lixiContainer">
+        <div class="lixi-envelope" id="lixiEnvelope" role="button" tabindex="0" aria-label="Mở bao lì xì Happy New Year">
+          <div class="lixi-back"></div>
+          <div class="lixi-letter">
+            <div class="lixi-letter-title">Thư Chúc Xuân</div>
+            <div class="lixi-letter-sub">2027 ✨</div>
+          </div>
+          <div class="lixi-flap">
+            <div class="lixi-seal">MỞ</div>
+          </div>
+          <div class="lixi-body">
+            <!-- Họa tiết hoa mai vàng chìm trên bao lì xì -->
+            <svg class="lixi-pattern" viewBox="0 0 280 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#fde047">
+                <circle cx="52" cy="158" r="10"/><circle cx="67" cy="168" r="10"/><circle cx="61" cy="186" r="10"/><circle cx="43" cy="186" r="10"/><circle cx="37" cy="168" r="10"/>
+                <circle cx="52" cy="173" r="4.5" fill="#f59e0b"/>
+              </g>
+              <g fill="#fde047" opacity="0.85">
+                <circle cx="228" cy="196" r="8"/><circle cx="240" cy="204" r="8"/><circle cx="235" cy="218" r="8"/><circle cx="221" cy="218" r="8"/><circle cx="216" cy="204" r="8"/>
+                <circle cx="228" cy="208" r="3.5" fill="#f59e0b"/>
+              </g>
+              <g fill="#fde047" opacity="0.55">
+                <circle cx="212" cy="144" r="5"/><circle cx="219" cy="149" r="5"/><circle cx="216" cy="158" r="5"/><circle cx="208" cy="158" r="5"/><circle cx="205" cy="149" r="5"/>
+              </g>
+              <path d="M18 390 Q 140 350 262 390" stroke="#fde047" stroke-width="1.2" opacity="0.5"/>
+              <path d="M24 148 Q 70 165 96 196" stroke="#fde047" stroke-width="1.3" opacity="0.6"/>
+              <path d="M258 178 Q 222 198 202 224" stroke="#fde047" stroke-width="1.2" opacity="0.5"/>
+            </svg>
+
+            <div class="lixi-text-group">
+              <div class="lixi-main-text">Happy New Year</div>
+              <div class="lixi-year">2027</div>
+              <div class="lixi-divider"></div>
+              <div class="lixi-sub">Chúc Mừng Năm Mới 🌼</div>
+            </div>
           </div>
         </div>
-        <div class="photo-caption" id="photoCaption"></div>
+        <div class="lixi-hint">Chạm vào bao lì xì để mở lời chúc ✨</div>
       </div>
 
-      <div class="thoughts-pane">
-        <div class="thoughts-header">
-          <div class="avatar" id="avatarText">❤️</div>
-          <div class="sender-info">
-            <h2 id="senderName">Tâm tư gửi cậu</h2>
-            <span id="subHeader">Đôi lời nhắn nhủ đầu năm mới</span>
+      <!-- Tờ giấy thư mở ra: Ảnh bên trái + Tâm tư bên phải nằm trên tờ giấy -->
+      <div class="showcase-wrapper" id="showcaseWrapper">
+        <div class="photo-pane">
+          <div class="photo-frame" id="photoFrame">
+            <img id="memoryImage" src="" alt="Kỷ niệm năm mới" decoding="async" />
+            <div class="photo-fallback" id="photoFallback">
+              Chưa tìm thấy file ảnh.<br>Hãy đặt ảnh vào cùng thư mục với <b>index.html</b> và sửa tên trong mục <b>photos</b>.
+            </div>
+            <button class="photo-nav prev" id="photoPrev" type="button" aria-label="Ảnh trước">‹</button>
+            <button class="photo-nav next" id="photoNext" type="button" aria-label="Ảnh tiếp theo">›</button>
+            <div class="photo-counter" id="photoCounter">1 / 1</div>
           </div>
+          <div class="photo-caption" id="photoCaption"></div>
+          <div class="photo-dots" id="photoDots"></div>
         </div>
 
-        <div class="thoughts-body" id="thoughtsBody"></div>
+        <div class="thoughts-pane">
+          <div class="thoughts-header">
+            <div class="avatar" id="avatarText">❤️</div>
+            <div class="sender-info">
+              <h2 id="senderName">Tâm tư gửi cậu</h2>
+              <span id="subHeader">Đôi lời nhắn nhủ đầu năm mới</span>
+            </div>
+          </div>
 
-        <div class="thoughts-footer">
-          <button class="btn-action" id="btnFirework">🎆 Thắp pháo hoa</button>
-          <button class="btn-action" id="btnSound">🔊 Âm thanh</button>
-          <button class="btn-action" id="btnReplay">↻ Đọc lại</button>
+          <div class="thoughts-body" id="thoughtsBody"></div>
+
+          <div class="thoughts-footer">
+            <button class="btn-action" id="btnFirework">🎆 Thắp pháo hoa</button>
+            <button class="btn-action" id="btnSound">🔊 Âm thanh</button>
+            <button class="btn-action" id="btnReplay">↻ Đọc lại</button>
+          </div>
         </div>
       </div>
     </div>
@@ -645,36 +1158,60 @@
 
   <script>
     // =========================================================================
-    // KHU VỰC TÙY CHỈNH ẢNH & TÂM TƯ CỦA BẠN
+    // KHU VỰC TÙY CHỈNH NHIỀU ẢNH & LỜI NÓI CỦA BẠN
     // =========================================================================
     const CONFIG = {
       mainTitle: "Happy New Year 2027",
-      introFireworkSeconds: 9,        // Thời gian pháo hoa bắn mở đầu chậm rãi (giây)
+      introFireworkSeconds: 9,        // Thời gian pháo hoa mở đầu trước khi bắn bông hoa mai vàng (giây)
       introFireworkIntervalMs: 750,   // Nhịp bắn mở đầu thong thả, rõ từng chùm pháo (ms)
       fireworkIntervalMs: 2200,       // Nhịp bắn nền nhẹ nhàng xuyên suốt không giới hạn (ms)
 
-      // 1. Cấu hình ảnh hiển thị song song bên trái:
-      imageUrl: "ky-niem.jpg",        // Tên file ảnh cùng thư mục với index.html (hoặc link ảnh online)
-      photoCaption: "Khoảnh khắc đáng nhớ nhất của tụi mình ✨",
+      // 1. DANH SÁCH NHIỀU ẢNH HIỂN THỊ BÊN TRÁI (bạn thêm bao nhiêu ảnh tùy thích):
+      photoAutoPlayMs: 4500,          // Tự động chuyển sang ảnh tiếp theo sau 4.5 giây (đặt 0 nếu chỉ muốn bấm tay)
+      photos: [
+        {
+          url: "ky-niem-1.jpg",       // Đặt file ảnh chung thư mục với index.html hoặc dán link ảnh online
+          caption: "Khoảnh khắc đáng nhớ nhất của tụi mình ✨"
+        },
+        {
+          url: "ky-niem-2.jpg",
+          caption: "Những ngày bình yên bên nhau 🌼"
+        },
+        {
+          url: "ky-niem-3.jpg",
+          caption: "Hẹn nhau ở thật nhiều hành trình mới năm 2027 🎆"
+        }
+      ],
 
-      // 2. Cấu hình phần tâm tư hiển thị song song bên phải:
+      // 2. CẤU HÌNH PHẦN TÂM TƯ BÊN PHẢI:
       senderName: "Tâm tư từ Tên Của Bạn",
       subHeader: "Gửi người đặc biệt nhân dịp năm mới",
       avatarText: "❤️",
 
-      // Từng đoạn tâm tư xuất hiện song song cùng lúc với tiêu đề và bức ảnh:
+      // DANH SÁCH LỜI NÓI (thêm/sửa tùy ý; thêm photoIndex: 0, 1, 2... nếu muốn câu đó tự chuyển sang ảnh tương ứng):
       thoughts: [
         {
-          text: "Nhìn lại tấm hình này, tự nhiên thấy một năm qua trôi nhanh thật...",
-          delay: 450
+          text: "Nhìn lại những tấm hình này, tự nhiên thấy một năm qua trôi nhanh thật...",
+          delay: 450,
+          photoIndex: 0
         },
         {
           text: "Có những lúc bận rộn, có những chuyện chưa kịp nói hết, nhưng mình luôn trân trọng từng khoảnh khắc có cậu ở bên.",
           delay: 2200
         },
         {
-          text: "Bước sang năm 2027, mong mọi điều dịu dàng và tốt đẹp nhất sẽ luôn tìm đến với cậu. Chúc cậu thật nhiều sức khỏe, bình an và luôn rạng rỡ như trong bức ảnh này nhé!",
-          delay: 2600
+          text: "Cảm ơn cậu vì đã luôn lắng nghe, sẻ chia và mang lại thật nhiều tiếng cười trong suốt năm vừa qua.",
+          delay: 2400,
+          photoIndex: 1
+        },
+        {
+          text: "Bước sang năm 2027, mong mọi điều dịu dàng và tốt đẹp nhất sẽ luôn tìm đến với cậu. Chúc cậu thật nhiều sức khỏe, bình an và luôn rạng rỡ như trong những bức ảnh này nhé!",
+          delay: 2600,
+          photoIndex: 2
+        },
+        {
+          text: "Mong rằng năm mới này tụi mình sẽ còn chụp thêm thật nhiều tấm ảnh kỷ niệm đẹp hơn nữa.",
+          delay: 2200
         },
         {
           text: "Chúc mừng năm mới! Happy New Year 2027! 🎆🥂❤️",
@@ -690,15 +1227,122 @@
     document.getElementById("senderName").textContent = CONFIG.senderName;
     document.getElementById("subHeader").textContent = CONFIG.subHeader;
     document.getElementById("avatarText").textContent = CONFIG.avatarText;
-    document.getElementById("photoCaption").textContent = CONFIG.photoCaption;
 
+    // =========================================================================
+    // BỘ QUẢN LÝ NHIỀU ẢNH (SLIDER + TỰ CHUYỂN + CHẤM TRÒN + ĐỒNG BỘ LỜI NÓI)
+    // =========================================================================
     const memoryImage = document.getElementById("memoryImage");
     const photoFallback = document.getElementById("photoFallback");
-    memoryImage.src = CONFIG.imageUrl;
+    const photoCaption = document.getElementById("photoCaption");
+    const photoPrev = document.getElementById("photoPrev");
+    const photoNext = document.getElementById("photoNext");
+    const photoCounter = document.getElementById("photoCounter");
+    const photoDots = document.getElementById("photoDots");
+
+    const photoList = Array.isArray(CONFIG.photos) && CONFIG.photos.length > 0
+      ? CONFIG.photos
+      : [{ url: "", caption: "" }];
+
+    let currentPhotoIdx = 0;
+    let photoAutoTimer = null;
+    let photoSwitchTimer = null;
+
+    function buildPhotoDots() {
+      photoDots.innerHTML = "";
+      const hasMultiple = photoList.length > 1;
+      photoPrev.classList.toggle("hidden", !hasMultiple);
+      photoNext.classList.toggle("hidden", !hasMultiple);
+      photoCounter.classList.toggle("hidden", !hasMultiple);
+      photoDots.classList.toggle("hidden", !hasMultiple);
+
+      if (!hasMultiple) return;
+
+      photoList.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "photo-dot" + (idx === currentPhotoIdx ? " active" : "");
+        dot.setAttribute("aria-label", `Xem ảnh ${idx + 1}`);
+        dot.addEventListener("click", () => {
+          showPhoto(idx, true);
+          restartPhotoAutoPlay();
+        });
+        photoDots.appendChild(dot);
+      });
+    }
+
+    function applyPhotoData(idx) {
+      const item = photoList[idx];
+      memoryImage.style.display = "block";
+      photoFallback.style.display = "none";
+      memoryImage.src = item.url || "";
+      photoCaption.textContent = item.caption || "";
+      photoCounter.textContent = `${idx + 1} / ${photoList.length}`;
+
+      const dots = photoDots.querySelectorAll(".photo-dot");
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    function showPhoto(idx, animate = true) {
+      const total = photoList.length;
+      if (total === 0) return;
+      const targetIdx = ((idx % total) + total) % total;
+
+      if (!animate || targetIdx === currentPhotoIdx) {
+        currentPhotoIdx = targetIdx;
+        applyPhotoData(currentPhotoIdx);
+        return;
+      }
+
+      currentPhotoIdx = targetIdx;
+      clearTimeout(photoSwitchTimer);
+      memoryImage.classList.add("switching");
+
+      photoSwitchTimer = setTimeout(() => {
+        applyPhotoData(currentPhotoIdx);
+        requestAnimationFrame(() => {
+          memoryImage.classList.remove("switching");
+        });
+      }, 240);
+    }
+
+    function startPhotoAutoPlay() {
+      stopPhotoAutoPlay();
+      if (photoList.length <= 1 || !CONFIG.photoAutoPlayMs || CONFIG.photoAutoPlayMs <= 0) return;
+      photoAutoTimer = setInterval(() => {
+        showPhoto(currentPhotoIdx + 1, true);
+      }, CONFIG.photoAutoPlayMs);
+    }
+
+    function stopPhotoAutoPlay() {
+      if (photoAutoTimer) {
+        clearInterval(photoAutoTimer);
+        photoAutoTimer = null;
+      }
+    }
+
+    function restartPhotoAutoPlay() {
+      if (showcaseWrapper.classList.contains("active")) {
+        startPhotoAutoPlay();
+      }
+    }
+
     memoryImage.onerror = () => {
       memoryImage.style.display = "none";
       photoFallback.style.display = "block";
     };
+
+    photoPrev.addEventListener("click", () => {
+      showPhoto(currentPhotoIdx - 1, true);
+      restartPhotoAutoPlay();
+    });
+
+    photoNext.addEventListener("click", () => {
+      showPhoto(currentPhotoIdx + 1, true);
+      restartPhotoAutoPlay();
+    });
+
+    buildPhotoDots();
+    applyPhotoData(0);
 
     // =========================================================================
     // PHẦN 1: ÂM THANH PHÁO HOA CHÂN THỰC & BỐI CẢNH ĐÔ THỊ VEN SÔNG
@@ -902,7 +1546,7 @@
 
         const crackles =
           type === "crackle" ? 18 :
-          type === "brocade" || type === "willow" || type === "star" ? 7 : 3;
+          type === "brocade" || type === "willow" || type === "star" || type === "hoaMai" ? 8 : 3;
         for (let k = 0; k < crackles; k++) {
           burstNoise(
             now + 0.22 + Math.random() * 1.35,
@@ -914,6 +1558,29 @@
             bus
           );
         }
+      } catch (e) {}
+    }
+
+    function playOpenChime() {
+      if (!soundEnabled || !audioCtx || !masterBus || audioCtx.state !== "running") return;
+      try {
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+          const g = audioCtx.createGain();
+          const t0 = now + idx * 0.065;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.085, t0 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+          osc.connect(g);
+          g.connect(masterBus);
+          if (reverbSend) g.connect(reverbSend);
+          osc.start(t0);
+          osc.stop(t0 + 0.95);
+        });
       } catch (e) {}
     }
 
@@ -1487,12 +2154,13 @@
     });
 
     // =========================================================================
-    // PHẦN 2: ĐỘNG CƠ PHÁO HOA REALISTIC (NHỊP BAY & NỞ CHẬM RÃI, LƠ LỬNG LÂU)
+    // PHẦN 2: ĐỘNG CƠ PHÁO HOA REALISTIC + HOA MAI VÀNG RƠI CÁNH CHUYỂN CẢNH
     // =========================================================================
     const rockets = [];
     const particles = [];
     const smokeClouds = [];
     const flashes = [];
+    const fallingMaiPetals = [];
 
     const MAX_PARTICLES = 3800;
 
@@ -1521,6 +2189,82 @@
       [12, 355],
       [272, 42]
     ];
+
+    class FallingMaiPetal {
+      constructor(x, y, opts = {}) {
+        this.x = x + (Math.random() - 0.5) * (opts.spread ?? 160);
+        this.y = y + (Math.random() - 0.5) * (opts.spreadY ?? 90);
+        this.vx = (Math.random() - 0.5) * (opts.vxSpread ?? 1.1);
+        this.vy = opts.vy ?? (0.95 + Math.random() * 1.15);
+        this.rot = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.055;
+        this.swayPhase = Math.random() * Math.PI * 2;
+        this.swayAmp = 0.45 + Math.random() * 0.75;
+        this.size = opts.size ?? (5.5 + Math.random() * 6.5);
+        this.isFullFlower = opts.isFullFlower ?? (Math.random() > 0.62);
+        this.alpha = 0;
+        this.maxAlpha = 0.82 + Math.random() * 0.18;
+        this.life = 1;
+        this.decay = opts.decay ?? (0.0032 + Math.random() * 0.0022);
+      }
+
+      update(t) {
+        this.x += this.vx + Math.sin(t * 0.0024 + this.swayPhase) * this.swayAmp;
+        this.y += this.vy;
+        this.rot += this.rotSpeed;
+        if (this.alpha < this.maxAlpha && this.life > 0.45) {
+          this.alpha = Math.min(this.maxAlpha, this.alpha + 0.045);
+        }
+        this.life -= this.decay;
+        if (this.life < 0.35) {
+          this.alpha = Math.max(0, this.maxAlpha * (this.life / 0.35));
+        }
+        return this.life > 0 && this.y < height + 40;
+      }
+
+      draw(c) {
+        c.save();
+        c.translate(this.x, this.y);
+        c.rotate(this.rot);
+        c.globalAlpha = this.alpha;
+
+        if (this.isFullFlower) {
+          drawGlow(c, 0, 0, this.size * 2.1, 48, this.alpha * 0.42);
+          c.globalAlpha = this.alpha;
+          for (let p = 0; p < 5; p++) {
+            c.save();
+            c.rotate((Math.PI * 2 * p) / 5);
+            c.beginPath();
+            c.ellipse(this.size * 0.56, 0, this.size * 0.48, this.size * 0.36, 0, 0, Math.PI * 2);
+            c.fillStyle = "#fde047";
+            c.fill();
+            c.restore();
+          }
+          c.beginPath();
+          c.arc(0, 0, this.size * 0.24, 0, Math.PI * 2);
+          c.fillStyle = "#ea580c";
+          c.fill();
+        } else {
+          c.beginPath();
+          c.ellipse(0, 0, this.size * 0.65, this.size * 0.44, 0, 0, Math.PI * 2);
+          const g = c.createRadialGradient(-this.size * 0.15, -this.size * 0.1, 0, 0, 0, this.size * 0.7);
+          g.addColorStop(0, "#fef9c3");
+          g.addColorStop(0.65, "#facc15");
+          g.addColorStop(1, "#eab308");
+          c.fillStyle = g;
+          c.fill();
+        }
+        c.restore();
+      }
+    }
+
+    function spawnMaiPetalShower(cx, cy, count = 34, opts = {}) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          fallingMaiPetals.push(new FallingMaiPetal(cx, cy, opts));
+        }, i * (opts.stagger ?? 38));
+      }
+    }
 
     class SkyFlash {
       constructor(x, y, hue, radius) {
@@ -1575,24 +2319,27 @@
     }
 
     class Rocket {
-      constructor(startX, targetX, targetY, forcedType) {
+      constructor(startX, targetX, targetY, forcedType, onExplode = null) {
         this.x = startX ?? width * (0.12 + Math.random() * 0.34);
         this.y = horizonY + 8;
         this.tx = targetX ?? width * (0.12 + Math.random() * 0.52);
         this.ty = Math.max(82, targetY ?? height * (0.12 + Math.random() * 0.30));
 
-        // Giảm tốc độ bay lên (~1.2 - 1.4 giây) để đường pháo bay chậm rãi, rõ nét
         this.gravity = 0.042;
-        this.totalFrames = Math.floor(72 + Math.random() * 14);
+        this.totalFrames = forcedType === "hoaMai" ? 78 : Math.floor(72 + Math.random() * 14);
         this.elapsedFrames = 0;
 
         this.vx = (this.tx - this.x) / this.totalFrames;
         this.vy = (this.ty - this.y) / this.totalFrames - 0.5 * this.gravity * this.totalFrames;
 
         this.type = forcedType ?? SHELL_TYPES[Math.floor(Math.random() * SHELL_TYPES.length)];
+        this.onExplode = onExplode;
 
         const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-        if (this.type === "willow" || this.type === "brocade") {
+        if (this.type === "hoaMai") {
+          this.hue = 48;
+          this.secondHue = 32;
+        } else if (this.type === "willow" || this.type === "brocade") {
           this.hue = 40;
           this.secondHue = 28;
         } else if (this.type === "heart") {
@@ -1604,9 +2351,9 @@
           this.secondHue = palette[1];
         }
         this.trail = [];
-        this.scale = 0.95 + Math.random() * 0.4;
+        this.scale = this.type === "hoaMai" ? (width < 700 ? 1.15 : 1.48) : (0.95 + Math.random() * 0.4);
 
-        if (Math.random() > 0.42) {
+        if (this.type === "hoaMai" || Math.random() > 0.42) {
           playLaunchWhoosh(this.x / width);
         }
       }
@@ -1653,9 +2400,9 @@
       }
 
       explode() {
-        if (particles.length > MAX_PARTICLES) return;
+        if (particles.length > MAX_PARTICLES && this.type !== "hoaMai") return;
 
-        flashes.push(new SkyFlash(this.x, this.y, this.hue, 240 * this.scale));
+        flashes.push(new SkyFlash(this.x, this.y, this.hue, (this.type === "hoaMai" ? 280 : 240) * this.scale));
         if (smokeClouds.length < 28) {
           smokeClouds.push(new SmokeCloud(this.x, this.y, this.hue, 90 * this.scale));
         }
@@ -1669,7 +2416,53 @@
         const emit = (dir, speed, hue, opts) =>
           particles.push(new RealisticParticle(this.x, this.y, dir, speed, hue, opts));
 
-        if (this.type === "willow" || this.type === "brocade") {
+        if (this.type === "hoaMai") {
+          const petals = 5;
+          const rot = -Math.PI / 2;
+          for (let p = 0; p < petals; p++) {
+            const baseA = rot + (Math.PI * 2 * p) / petals;
+            const cosA = Math.cos(baseA);
+            const sinA = Math.sin(baseA);
+
+            const rimPts = 28;
+            for (let i = 0; i < rimPts; i++) {
+              const u = (Math.PI * 2 * i) / rimPts;
+              const lx = 0.56 + Math.cos(u) * 0.42;
+              const ly = Math.sin(u) * 0.37 * (0.78 + 0.22 * Math.cos(u * 0.5));
+              const dx = lx * cosA - ly * sinA;
+              const dy = lx * sinA + ly * cosA;
+              emit(
+                { x: dx, y: dy, z: (Math.random() - 0.5) * 0.08 },
+                5.9 * this.scale,
+                46 + Math.random() * 6,
+                { drag: 0.958, gravity: 0.012, decay: 0.0044, size: 2.25, twinkle: true }
+              );
+            }
+
+            for (let j = 0; j < 10; j++) {
+              const r = 0.24 + Math.random() * 0.56;
+              const spread = (Math.random() - 0.5) * 0.48;
+              const ang = baseA + spread;
+              emit(
+                { x: Math.cos(ang) * r, y: Math.sin(ang) * r, z: (Math.random() - 0.5) * 0.08 },
+                5.7 * this.scale,
+                50,
+                { drag: 0.956, gravity: 0.014, decay: 0.005, size: 1.75, twinkle: true }
+              );
+            }
+          }
+
+          for (let i = 0; i < 38; i++) {
+            const ang = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.12;
+            const r = 0.1 + Math.random() * 0.22;
+            emit(
+              { x: Math.cos(ang) * r, y: Math.sin(ang) * r, z: (Math.random() - 0.5) * 0.1 },
+              5.3 * this.scale,
+              i % 2 === 0 ? 30 : 42,
+              { drag: 0.953, gravity: 0.014, decay: 0.0056, size: 1.95, twinkle: true }
+            );
+          }
+        } else if (this.type === "willow" || this.type === "brocade") {
           const count = 175;
           for (let i = 0; i < count; i++) {
             emit(randomSphereDirection(), (Math.random() * 5.0 + 1.1) * this.scale, 40, {
@@ -1949,7 +2742,6 @@
             }
           }
         } else {
-          // Chrysanthemum 3D cầu tròn + nhụy trong
           const count = 185;
           for (let i = 0; i < count; i++) {
             const speed = (5.4 + Math.random() * 1.1) * this.scale;
@@ -1971,6 +2763,10 @@
               twinkle: true
             });
           }
+        }
+
+        if (typeof this.onExplode === "function") {
+          this.onExplode(this.x, this.y);
         }
       }
     }
@@ -2135,12 +2931,12 @@
       }
     }
 
-    function launchFirework(x, y, forcedType) {
-      rockets.push(new Rocket(undefined, x, y, forcedType));
+    function launchFirework(x, y, forcedType, onExplode = null) {
+      rockets.push(new Rocket(undefined, x, y, forcedType, onExplode));
     }
 
     function launchFanSalvo(count = 5, forcedType) {
-      const shapes = ["heart", "star", "chrysanthemum", "flower", "saturn", "doubleRing", "willow"];
+      const shapes = ["hoaMai", "heart", "star", "chrysanthemum", "flower", "saturn", "willow"];
       for (let i = 0; i < count; i++) {
         const ratio = (i + 0.5) / count;
         const startX = width * (0.14 + ratio * 0.32);
@@ -2323,10 +3119,18 @@
       ctx.globalCompositeOperation = "source-over";
       ctx.drawImage(trailCanvas, 0, 0, width, height);
 
+      for (let i = fallingMaiPetals.length - 1; i >= 0; i--) {
+        if (!fallingMaiPetals[i].update(timestamp)) {
+          fallingMaiPetals.splice(i, 1);
+        } else {
+          fallingMaiPetals[i].draw(ctx);
+        }
+      }
+
       requestAnimationFrame(animate);
     }
 
-    // Khai hỏa dàn pháo mở màn thong thả, đa dạng hình dáng
+    // Khai hỏa dàn pháo mở màn thong thả
     setTimeout(() => {
       launchFirework(width * 0.20, height * 0.26, "chrysanthemum");
       lastAutoLaunch = performance.now();
@@ -2337,12 +3141,16 @@
     requestAnimationFrame(animate);
 
     // =========================================================================
-    // PHẦN 3: XUẤT HIỆN ĐỒNG THỜI "HAPPY NEW YEAR 2027" + ẢNH + TÂM TƯ
+    // PHẦN 3: HOA MAI VÀNG -> BAO LÌ XÌ -> RÚT TỜ GIẤY -> MỞ GIẤY HIỆN ẢNH & TÂM TƯ
     // =========================================================================
     const heroBanner = document.getElementById("heroBanner");
+    const lixiContainer = document.getElementById("lixiContainer");
+    const lixiEnvelope = document.getElementById("lixiEnvelope");
     const showcaseWrapper = document.getElementById("showcaseWrapper");
     const thoughtsBody = document.getElementById("thoughtsBody");
+
     let runId = 0;
+    let isLixiOpened = false;
 
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -2368,49 +3176,118 @@
         el.textContent = item.text;
         thoughtsBody.appendChild(el);
         thoughtsBody.scrollTop = thoughtsBody.scrollHeight;
+
+        // Tự động chuyển sang ảnh tương ứng nếu lời nói có gắn photoIndex
+        if (typeof item.photoIndex === "number" && item.photoIndex >= 0 && item.photoIndex < photoList.length) {
+          showPhoto(item.photoIndex, true);
+          restartPhotoAutoPlay();
+        }
       }
     }
 
-    function triggerSynchronizedReveal() {
-      isIntroPhase = false;
-      pauseAutoLaunch = false;
-      lastAutoLaunch = performance.now() + 900;
+    function launchHoaMaiTransition() {
+      pauseAutoLaunch = true;
+      isLixiOpened = false;
+      stopPhotoAutoPlay();
 
-      heroBanner.classList.add("active");
-      showcaseWrapper.classList.add("active");
+      const targetX = width * 0.5;
+      const targetY = height * 0.26;
+      const startX = width * 0.5;
 
-      setTimeout(() => launchFanSalvo(5, "willow"), 520);
+      rockets.push(
+        new Rocket(startX, targetX, targetY, "hoaMai", (bx, by) => {
+          setTimeout(() => {
+            spawnMaiPetalShower(bx, by, 38, {
+              spread: width < 700 ? 150 : 240,
+              spreadY: 110,
+              stagger: 45
+            });
+          }, 650);
 
-      playThoughtsSequence();
+          // Chỉ hiện Bao lì xì đỏ (không hiện chữ Happy New Year phía trên)
+          setTimeout(() => {
+            isIntroPhase = false;
+            pauseAutoLaunch = false;
+            lastAutoLaunch = performance.now() + 1200;
+
+            lixiContainer.classList.remove("opened", "opening-hide-hint");
+            lixiEnvelope.classList.remove("opening", "pulling");
+            lixiContainer.classList.add("active");
+          }, 1350);
+        })
+      );
     }
 
+    function openLixiEnvelope() {
+      if (isLixiOpened || !lixiContainer.classList.contains("active")) return;
+      isLixiOpened = true;
+
+      initAudio();
+      playOpenChime();
+
+      // Bước 1: Bật nắp bao lì xì mở ra
+      lixiContainer.classList.add("opening-hide-hint");
+      lixiEnvelope.classList.add("opening");
+      spawnMaiPetalShower(width * 0.5, height * 0.52, 26, {
+        spread: 120,
+        spreadY: 60,
+        vxSpread: 2.2,
+        vy: 0.75,
+        stagger: 18
+      });
+
+      // Bước 2: Rút tờ giấy thư từ bên trong bao lì xì ra ngoài
+      setTimeout(() => {
+        lixiEnvelope.classList.add("pulling");
+        launchFanSalvo(5);
+      }, 360);
+
+      // Bước 3: Bao lì xì ẩn đi và tờ giấy bung mở rộng ra để hiện ảnh + tâm tư
+      setTimeout(() => {
+        lixiContainer.classList.remove("active");
+        lixiContainer.classList.add("opened");
+
+        currentPhotoIdx = 0;
+        applyPhotoData(0);
+        heroBanner.classList.add("active");
+        showcaseWrapper.classList.add("active");
+        startPhotoAutoPlay();
+      }, 1050);
+
+      // Bắt đầu hiện từng dòng tâm tư sau khi tờ giấy vừa mở xong
+      setTimeout(() => {
+        playThoughtsSequence();
+      }, 1550);
+
+      setTimeout(() => launchFanSalvo(4, "willow"), 1750);
+    }
+
+    lixiEnvelope.addEventListener("click", openLixiEnvelope);
+    lixiEnvelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLixiEnvelope();
+      }
+    });
+
     const introMs = CONFIG.introFireworkSeconds * 1000;
-    // Phóng loạt pháo chào mừng trước mốc hiện chữ 1.22s (khớp thời gian bay lên chậm rãi)
     setTimeout(() => {
       pauseAutoLaunch = true;
-      launchFanSalvo(5);
-    }, Math.max(0, introMs - 1220));
-    setTimeout(triggerSynchronizedReveal, introMs);
+    }, Math.max(0, introMs - 1400));
+    setTimeout(launchHoaMaiTransition, Math.max(1200, introMs - 800));
 
     document.getElementById("btnReplay").addEventListener("click", () => {
       initAudio();
+      runId++;
+      stopPhotoAutoPlay();
       heroBanner.classList.remove("active");
       showcaseWrapper.classList.remove("active");
+      lixiContainer.classList.remove("active", "opened", "opening-hide-hint");
+      lixiEnvelope.classList.remove("opening", "pulling");
       thoughtsBody.innerHTML = "";
 
       void heroBanner.offsetWidth;
-
-      pauseAutoLaunch = true;
-      launchFanSalvo(5);
-
-      setTimeout(() => {
-        pauseAutoLaunch = false;
-        lastAutoLaunch = performance.now() + 900;
-        heroBanner.classList.add("active");
-        showcaseWrapper.classList.add("active");
-        setTimeout(() => launchFanSalvo(5, "willow"), 520);
-        playThoughtsSequence();
-      }, 1220);
+      launchHoaMaiTransition();
     });
   </script>
 </body>
