@@ -871,7 +871,7 @@
       }
       .photo-pane::before { top: 9px; width: 58px; height: 13px; }
       .photo-frame { max-height: 100%; padding: 5px; border-radius: 12px; }
-      .photo-frame img { object-position: 50% 22%;}
+      .photo-frame img { object-position: var(--mobile-pos, 50% 50%); }
       .photo-frame::after { inset: 5px; }
       .photo-nav { width: 32px; height: 32px; font-size: 1.15rem; }
       .photo-nav.prev { left: 10px; }
@@ -1002,7 +1002,7 @@
       fireworkIntervalMs: 2200,
       photoAutoPlayMs: 4500,
       photos: [
-        { url: "anh/dalat.JPG", caption: "Tấm ảnh hiếm hoi có đủ hai mình ✨" },
+        { url: "anh/dalat.JPG", caption: "Tấm ảnh hiếm hoi có đủ hai mình ✨", mobilePos: "50% 22%"},
         { url: "anh/ao.JPG", caption: "She's in a adorable shirt 🌼" },
         { url: "anh/tet1.JPG", caption: "Ngắm bản thân tí nhoa 🎆" },
         { url: "anh/tet2.JPG", caption: "Xinh nhỉ 💖" },
@@ -1075,6 +1075,7 @@
       memoryImage.style.display = "block";
       photoFallback.style.display = "none";
       memoryImage.src = item.url || "";
+      memoryImage.style.setProperty("--mobile-pos", item.mobilePos || "50% 50%");
       photoCaption.textContent = item.caption || "";
       photoCounter.textContent = `${idx + 1} / ${photoList.length}`;
       photoDots.querySelectorAll(".photo-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
